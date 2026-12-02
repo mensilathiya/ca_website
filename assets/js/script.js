@@ -43,49 +43,200 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* ---------- Word-by-word mask reveal: split headings into masked words ---------- */
-  function splitNode(node, counter) {
-    Array.prototype.slice.call(node.childNodes).forEach(function (ch) {
-      if (ch.nodeType === 3) {
-        var frag = d.createDocumentFragment();
-        ch.textContent.split(/(\s+)/).forEach(function (tok) {
-          if (!tok) return;
-          if (/^\s+$/.test(tok)) { frag.appendChild(d.createTextNode(' ')); return; }
-          var w = d.createElement('span'), inner = d.createElement('span');
-          w.className = 'w'; inner.textContent = tok; inner.style.setProperty('--w', counter.n++);
-          w.appendChild(inner); frag.appendChild(w);
-        });
-        node.replaceChild(frag, ch);
-      } else if (ch.nodeType === 1 && ch.tagName !== 'BR') { splitNode(ch, counter); }
+  /* ---------- Homepage slideshow ---------- */
+  var photos = d.getElementById('hero-photos');
+  if (photos) {
+    var hero = photos.parentElement;
+    var slides = Array.from(photos.querySelectorAll('img'));
+    var copy = d.getElementById('hero-copy');
+    var titles = copy.querySelector('h1').children;
+    var descriptions = copy.querySelector('.sub-p').children;
+    var controls = hero.querySelector('.hero-photo-controls');
+    var dots = Array.from(controls.querySelectorAll('.hero-photo-dot'));
+    var play = controls.querySelector('.hero-photo-play');
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var paused = motion.matches, currentSlide = 0, slideTimer, slideRequest = 0;
+
+    function loadPhoto(slide) {
+      if (slide.dataset.src) {
+        slide.fetchPriority = 'low';
+        slide.src = slide.dataset.src;
+        delete slide.dataset.src;
+      }
+    }
+    function scheduleSlide() {
+      clearTimeout(slideTimer);
+      if (!paused && !d.hidden) {
+        slideTimer = setTimeout(function () {
+          showSlide((currentSlide + 1) % slides.length);
+        }, 7000);
+      }
+    }
+    function setSlideActive(index, active) {
+      slides[index].classList.toggle('is-active', active);
+      titles[index].setAttribute('aria-hidden', !active);
+      descriptions[index].setAttribute('aria-hidden', !active);
+      dots[index].setAttribute('aria-pressed', active);
+    }
+    async function showSlide(index) {
+      var request = ++slideRequest;
+      var slide = slides[index];
+      loadPhoto(slide);
+      try {
+        await slide.decode();
+      } catch (err) {
+        if (request === slideRequest) scheduleSlide();
+        return;
+      }
+      if (request !== slideRequest) return;
+      if (index !== currentSlide) {
+        setSlideActive(currentSlide, false);
+        setSlideActive(index, true);
+        currentSlide = index;
+      }
+      scheduleSlide();
+    }
+    function setPaused(value) {
+      paused = value;
+      play.classList.toggle('is-paused', paused);
+      play.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      scheduleSlide();
+    }
+    dots.forEach(function (dot, index) {
+      dot.addEventListener('click', function () {
+        setPaused(true);
+        showSlide(index);
+      });
     });
+    play.addEventListener('click', function () {
+      ++slideRequest;
+      setPaused(!paused);
+    });
+    hero.addEventListener('focusin', function (event) {
+      if (!hero.contains(event.relatedTarget) && event.target.matches(':focus-visible')) {
+        ++slideRequest;
+        setPaused(true);
+      }
+    });
+    motion.addEventListener('change', function () {
+      if (motion.matches) {
+        ++slideRequest;
+        setPaused(true);
+      }
+    });
+    d.addEventListener('visibilitychange', scheduleSlide);
+    function loadOtherPhotos() { slides.slice(1).forEach(loadPhoto); }
+    if (slides[0].complete) loadOtherPhotos();
+    else {
+      slides[0].addEventListener('load', loadOtherPhotos, { once: true });
+      slides[0].addEventListener('error', loadOtherPhotos, { once: true });
+    }
+    controls.hidden = false;
+    setPaused(paused);
   }
-  d.querySelectorAll('[data-split]').forEach(function (el) {
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-    splitNode(el, { n: 0 });
-    el.querySelectorAll('.w').forEach(function (w) { w.setAttribute('aria-hidden', 'true'); });
-    if (el.dataset.delay) el.style.setProperty('--d', el.dataset.delay + 'ms');
-    el.classList.add('sp');
-  });
+
+  /* ---------- In-place navigation within Services ---------- */
+  var serviceMain = d.querySelector('main[data-services]');
+  if (serviceMain && /^https?:$/.test(window.location.protocol)) {
+    var serviceViews = new Map();
+    var serviceLinks = Array.from(nav.querySelectorAll('.sub a'));
+    var servicePages = new Map(serviceLinks.map(function (link) {
+      return [link.pathname, link.href];
+    }));
+    var pageDescription = d.querySelector('meta[name="description"]');
+    var activeService = window.location.pathname, serviceRequest = 0;
+    serviceViews.set(activeService, Promise.resolve({
+      main: serviceMain.cloneNode(true), title: d.title, description: pageDescription.content
+    }));
+
+    function loadService(path) {
+      if (!serviceViews.has(path)) {
+        var pending = fetch(servicePages.get(path))
+          .then(function (response) {
+            if (!response.ok) throw new Error('Service page request failed');
+            return response.text();
+          })
+          .then(function (html) {
+            var page = new DOMParser().parseFromString(html, 'text/html');
+            var main = page.querySelector('main[data-services]');
+            if (!main) throw new Error('Service content is missing');
+            return { main: main, title: page.title, description: page.querySelector('meta[name="description"]').content };
+          })
+          .catch(function (err) {
+            serviceViews.delete(path);
+            throw err;
+          });
+        serviceViews.set(path, pending);
+      }
+      return serviceViews.get(path);
+    }
+
+    async function switchService(url, fromHistory) {
+      var request = ++serviceRequest;
+      if (url.pathname === activeService) {
+        serviceMain.removeAttribute('aria-busy');
+        return;
+      }
+      serviceMain.setAttribute('aria-busy', 'true');
+      try {
+        var view = await loadService(url.pathname);
+        if (request !== serviceRequest) return;
+        var content = view.main.cloneNode(true);
+        var effects = ['data-reveal', 'data-stagger', 'data-mask', 'data-line'];
+        content.querySelectorAll(effects.map(function (attr) { return '[' + attr + ']'; }).join(',')).forEach(function (el) {
+          effects.forEach(function (attr) { el.removeAttribute(attr); });
+          el.classList.add('in');
+        });
+        if (!fromHistory) window.history.pushState(null, '', url.href);
+        serviceMain.replaceChildren.apply(serviceMain, Array.from(content.childNodes));
+        activeService = url.pathname;
+        serviceLinks.forEach(function (link) {
+          if (link.pathname === activeService) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+        d.title = view.title;
+        pageDescription.content = view.description;
+        syms = d.querySelectorAll('.sym-bg');
+        if (!fromHistory) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          var heading = serviceMain.querySelector('h1');
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+        }
+        onScroll();
+      } catch (err) {
+        if (request === serviceRequest) window.location.assign(url.href);
+      } finally {
+        if (request === serviceRequest) serviceMain.removeAttribute('aria-busy');
+      }
+    }
+
+    d.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey || link.hasAttribute('download') ||
+          (link.target && link.target !== '_self') || link.origin !== window.location.origin ||
+          link.hash || link.search || !servicePages.has(link.pathname)) return;
+      event.preventDefault();
+      switchService(new URL(link.href), false);
+    });
+    window.addEventListener('popstate', function () {
+      if (servicePages.has(window.location.pathname)) switchService(new URL(window.location.href), true);
+    });
+    function preloadServices() {
+      servicePages.forEach(function (href, path) { loadService(path).catch(function () {}); });
+    }
+    if ('requestIdleCallback' in window) window.requestIdleCallback(preloadServices, { timeout: 1200 });
+    else setTimeout(preloadServices, 200);
+  }
+
+  /* ---------- Scroll-triggered reveals ---------- */
   d.querySelectorAll('[data-stagger]').forEach(function (el) {
     Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty('--i', i); });
   });
-
-  /* ---------- Scroll-triggered reveals + counters ---------- */
-  function count(el) {
-    var end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = null, dur = 1600;
-    if (reduce) { el.textContent = end + suf; return; }
-    function step(t) {
-      if (!t0) t0 = t;
-      var p = Math.min((t - t0) / dur, 1);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 4))) + suf;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    el.textContent = '0' + suf; requestAnimationFrame(step);
-  }
-  var targets = d.querySelectorAll('[data-reveal],[data-stagger],[data-split],[data-mask],[data-line],.eyebrow,.steps');
+  var targets = d.querySelectorAll('[data-reveal],[data-stagger],[data-mask],[data-line],.eyebrow,.steps');
   function reveal(el) {
     el.classList.add('in');
-    el.querySelectorAll('[data-count]').forEach(count);
   }
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {

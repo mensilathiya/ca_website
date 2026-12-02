@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -36,55 +36,122 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero dark" id="hero">
-    <div class="gridlines"></div><div class="glow a"></div><div class="glow b"></div><div class="sym-bg" aria-hidden="true"></div>
+  <section class="hero home-hero dark" id="hero">
+    <!-- Homepage photography via Pexels (https://www.pexels.com/license/).
+      Sora Shimazaki: https://www.pexels.com/photo/5673481/
+      Tima Miroshnichenko: https://www.pexels.com/photo/6694492/
+      Çağrı Kanmaz: https://www.pexels.com/photo/20843180/ -->
+    <div class="hero-photos" id="hero-photos" aria-hidden="true">
+      <img class="is-active" src="assets/images/banner/hero-advisory.jpg" alt="" fetchpriority="high">
+      <img data-src="assets/images/banner/hero-financial-review.jpg" alt="">
+      <img data-src="assets/images/banner/hero-business-district.jpg" alt="">
+    </div>
     <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow">Chartered Accountants &middot; Company Secretaries</span>
-          <h1 data-split data-delay="150">Clear numbers, <em>confident</em> decisions.</h1>
-          <p class="sub-p" data-reveal style="--i:4">DV LLP helps business owners understand their numbers and decide what to do next. From accounts and tax to funding, transactions and automation, one team looks after the full picture.</p>
-          <div class="btns" data-reveal style="--i:5"><a class="btn btn-light" href="html/services.html"><span>Explore services</span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn btn-line" href="html/contact-us.html"><span>Talk to us</span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
-          <div class="disciplines" data-reveal style="--i:6"><span>Chartered Accountants</span><span>Company Secretaries</span><span>Technology &amp; Automation</span></div>
+      <div class="hero-content">
+        <div id="hero-copy">
+          <h1 class="hero-slide-text">
+            <span>Management consulting</span>
+            <span aria-hidden="true">Accounting and tax</span>
+            <span aria-hidden="true">Project finance and funding</span>
+          </h1>
+          <div class="sub-p hero-slide-text">
+            <p>Review how your business runs, identify what’s holding it back, and decide what to improve first.</p>
+            <p aria-hidden="true">Keep your accounts organised and get help with income tax returns, GST filings and reconciliations.</p>
+            <p aria-hidden="true">Work out how much funding you need and prepare for project finance, working capital or a business acquisition.</p>
+          </div>
         </div>
-        <aside aria-label="Our services">
-          <div class="ledger-h" data-reveal style="--i:3"><span>What we do</span><span>07</span></div>
-          <ol class="ledger" data-stagger><li><a href="html/management-consulting.html"><span class="n">01</span><span>Management Consulting</span><span class="go">&rarr;</span></a></li><li><a href="html/accounting-bookkeeping.html"><span class="n">02</span><span>Accounting and Bookkeeping</span><span class="go">&rarr;</span></a></li><li><a href="html/income-tax-gst.html"><span class="n">03</span><span>Income Tax and GST Services</span><span class="go">&rarr;</span></a></li><li><a href="html/project-finance-advisory.html"><span class="n">04</span><span>Project Finance and Advisory</span><span class="go">&rarr;</span></a></li><li><a href="html/working-capital-loan-assistance.html"><span class="n">05</span><span>Working Capital and Loan Assistance</span><span class="go">&rarr;</span></a></li><li><a href="html/transaction-advisory.html"><span class="n">06</span><span>Transaction Advisory</span><span class="go">&rarr;</span></a></li><li><a href="html/software-work-automation.html"><span class="n">07</span><span>Custom Software and Work Automation</span><span class="go">&rarr;</span></a></li></ol>
-        </aside>
+        <div class="btns"><a class="btn btn-light" href="html/services.html"><span>Explore services</span></a><a class="btn btn-line" href="html/contact-us.html"><span>Talk to us</span></a></div>
+        <div class="hero-photo-controls" role="group" aria-label="Homepage slides" hidden>
+          <button type="button" class="hero-photo-dot" aria-label="Business advisory" aria-pressed="true"></button>
+          <button type="button" class="hero-photo-dot" aria-label="Accounts and tax" aria-pressed="false"></button>
+          <button type="button" class="hero-photo-dot" aria-label="Funding and growth" aria-pressed="false"></button>
+          <button type="button" class="hero-photo-play" aria-label="Pause slideshow" aria-controls="hero-copy">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 3h2v10H5zM9 3h2v10H9z"/><path class="play" d="M5 2.5 13 8l-8 5.5z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="about">
+  <nav class="hero-services" aria-labelledby="hero-services-title">
     <div class="wrap">
-      <div class="about-grid">
-        <div class="sticky">
-          <span class="eyebrow">About Us</span>
-          <h2 class="display" data-split>Practical support for the parts of your business that need <em>attention.</em></h2>
-        </div>
-        <div class="about-copy">
-          <div data-stagger>
-            <p>DV LLP helps business owners understand their numbers and decide what to do next. From planning, accounting and tax to funding, transactions and automation, we work on the parts of your business that need attention.</p>
-            <p>We study your current processes, discuss your priorities and suggest practical changes your team can put into use. Our findings are explained in plain language, with clear responsibilities and reports that help you follow progress.</p>
-            <p>You can choose support for selected tasks or a wider role, and we agree on the scope, costs and reporting before we begin.</p>
-          </div>
-          <div class="stats" data-reveal>
-            <div><b data-count="7">7</b><span>Core services</span></div>
-            <div><b data-count="9">9</b><span>Client types we support</span></div>
-          </div>
+      <h2 id="hero-services-title">What we do</h2>
+      <ul class="service-shortcuts">
+        <li><a href="html/management-consulting.html"><img src="assets/images/why-choose-us/advice.png" alt="" width="18" height="18">Management consulting</a></li>
+        <li><a href="html/accounting-bookkeeping.html"><img src="assets/images/services/finance.png" alt="" width="18" height="18">Bookkeeping</a></li>
+        <li><a href="html/income-tax-gst.html"><img src="assets/images/services/taxation.png" alt="" width="18" height="18">Income tax and GST</a></li>
+        <li><a href="html/project-finance-advisory.html"><img src="assets/images/services/incentive.png" alt="" width="18" height="18">Project finance</a></li>
+        <li><a href="html/working-capital-loan-assistance.html"><img src="assets/images/services/dividend.png" alt="" width="18" height="18">Working capital</a></li>
+        <li><a href="html/transaction-advisory.html"><img src="assets/images/services/transaction.png" alt="" width="18" height="18">Transaction advisory</a></li>
+        <li><a href="html/software-work-automation.html"><img src="assets/images/why-choose-us/approach.png" alt="" width="18" height="18">Work automation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section home-about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <h2 class="display">About DV LLP</h2>
+        <p>We help business owners with accounts, tax, funding, transactions and automation. We review how you work, explain what we find in plain language, and agree on practical next steps.</p>
+        <p>We can take on specific tasks or work alongside your team more closely. We agree on the scope, costs and reporting before work begins.</p>
+        <div class="stats">
+          <div><b>7</b><span>Core services</span></div>
+          <div><b>9</b><span>Client types we support</span></div>
         </div>
       </div>
-      <div class="photo-band"><div class="mimg" data-mask><div class="mi"><img src="assets/images/banner/management-consultancy.jpg" alt="Advisers reviewing figures together" loading="lazy" data-parallax></div></div></div>
+      <div class="mimg"><div class="mi"><img src="assets/images/about-us-img.jpg" alt="People reviewing printed reports together" loading="lazy" decoding="async"></div></div>
     </div>
   </section>
 
   <section class="section paper" id="services">
     <div class="wrap">
       <div class="s-head">
-        <div><span class="eyebrow">Our Services</span><h2 class="display" data-split>What we are <em>offering</em></h2></div>
-        <p data-reveal>Seven services that work together, so your accounts, tax, funding and systems are handled by people who talk to each other.</p>
+        <h2 class="display">Our services</h2>
       </div>
-      <ul class="svc-list" data-stagger><li><a class="svc-row" href="html/management-consulting.html"><span class="n">01</span><h3>Management Consulting</h3><p>Understand what is holding your business back and decide what to improve next.</p><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a class="svc-row" href="html/accounting-bookkeeping.html"><span class="n">02</span><h3>Accounting and Bookkeeping</h3><p>Keep your accounts organised and know where your business stands.</p><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a class="svc-row" href="html/income-tax-gst.html"><span class="n">03</span><h3>Income Tax and GST Services</h3><p>Get help with tax returns, GST records and department queries.</p><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a class="svc-row" href="html/project-finance-advisory.html"><span class="n">04</span><h3>Project Finance and Advisory</h3><p>Plan the money your project needs before you commit to it.</p><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a class="svc-row" href="html/working-capital-loan-assistance.html"><span class="n">05</span><h3>Working Capital and Loan Assistance</h3><p>Find a financing option that fits the purpose of your borrowing.</p><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a class="svc-row" href="html/transaction-advisory.html"><span class="n">06</span><h3>Transaction Advisory</h3><p>Understand the numbers and risks before buying, selling or investing in a business.</p><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a class="svc-row" href="html/software-work-automation.html"><span class="n">07</span><h3>Custom Software and Work Automation</h3><p>Reduce repetitive work with tools built around the way your team works.</p><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li></ul>
+      <ul class="svc-list">
+        <li>
+          <a class="svc-row" href="html/management-consulting.html">
+            <img src="assets/images/banner/management-consultancy.jpg" alt="" loading="lazy" decoding="async">
+            <div class="svc-card-copy"><h3>Management Consulting</h3><p>Understand what is holding your business back and decide what to improve next.</p></div>
+          </a>
+        </li>
+        <li>
+          <a class="svc-row" href="html/accounting-bookkeeping.html">
+            <img src="assets/images/banner/accounting-outsourcing.jpg" alt="" loading="lazy" decoding="async">
+            <div class="svc-card-copy"><h3>Accounting and Bookkeeping</h3><p>Keep your accounts organised and know where your business stands.</p></div>
+          </a>
+        </li>
+        <li>
+          <a class="svc-row" href="html/income-tax-gst.html">
+            <img src="assets/images/banner/tax.jpg" alt="" loading="lazy" decoding="async">
+            <div class="svc-card-copy"><h3>Income Tax and GST Services</h3><p>Get help with tax returns, GST records and department queries.</p></div>
+          </a>
+        </li>
+        <li>
+          <a class="svc-row" href="html/project-finance-advisory.html">
+            <img src="assets/images/banner/hero-business-district.jpg" alt="" loading="lazy" decoding="async">
+            <div class="svc-card-copy"><h3>Project Finance and Advisory</h3><p>Plan the money your project needs before you commit to it.</p></div>
+          </a>
+        </li>
+        <li>
+          <a class="svc-row" href="html/working-capital-loan-assistance.html">
+            <img src="assets/images/banner/reclaimed.jpg" alt="" loading="lazy" decoding="async">
+            <div class="svc-card-copy"><h3>Working Capital and Loan Assistance</h3><p>Find a financing option that fits the purpose of your borrowing.</p></div>
+          </a>
+        </li>
+        <li>
+          <a class="svc-row" href="html/transaction-advisory.html">
+            <img src="assets/images/banner/transaction-advisory.jpg" alt="" loading="lazy" decoding="async">
+            <div class="svc-card-copy"><h3>Transaction Advisory</h3><p>Understand the numbers and risks before buying, selling or investing in a business.</p></div>
+          </a>
+        </li>
+        <li>
+          <a class="svc-row" href="html/software-work-automation.html">
+            <img src="assets/images/banner/slider-1.jpg" alt="" loading="lazy" decoding="async">
+            <div class="svc-card-copy"><h3>Custom Software and Work Automation</h3><p>Reduce repetitive work with tools built around the way your team works.</p></div>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -92,15 +159,14 @@
     <div class="gridlines"></div><div class="glow a"></div>
     <div class="wrap sw-grid">
       <div>
-        <span class="eyebrow">Our Software</span>
-        <h2 class="display" data-split>Meet DVA <em>Bank Lens</em></h2>
+        <h2 class="display">DVA Bank Lens</h2>
         <p class="lead" data-reveal>Convert supported Indian bank-statement PDFs into reviewable transactions and accounting-ready Excel or MCS CSV exports.</p>
         <ul class="ticks" data-stagger>
           <li>Upload a supported bank-statement PDF</li>
           <li>Review the transactions before you export</li>
           <li>Export to Excel or MCS CSV</li>
         </ul>
-        <div class="btns" data-reveal style="display:flex;flex-wrap:wrap;gap:.8rem"><a class="btn btn-light" href="html/software.html"><span>Explore Bank Lens</span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn btn-line" href="https://dva-bank-lens-q5g3.vercel.app/login" target="_blank" rel="noopener"><span>Open the app</span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+        <div class="btns" data-reveal style="display:flex;flex-wrap:wrap;gap:.8rem"><a class="btn btn-light" href="html/software.html"><span>Explore Bank Lens</span></a><a class="btn btn-line" href="https://dva-bank-lens-q5g3.vercel.app/login" target="_blank" rel="noopener"><span>Open the app</span></a></div>
       </div>
       <div data-reveal><div class="mock" aria-label="Illustration of the Bank Lens workflow" role="img">
   <div class="mock-top"><i></i><i></i><i></i><b>DVA Bank Lens</b></div>
@@ -121,9 +187,8 @@
   <section class="section" id="clients">
     <div class="wrap client-grid">
       <div>
-        <span class="eyebrow">Clients</span>
-        <h2 class="display" data-split>Whom we <em>serve</em></h2>
-        <p data-reveal style="margin-top:1.6rem;max-width:26rem">Small and growing businesses, MSMEs, shop owners, traders, manufacturers, professionals and individuals.</p>
+        <h2 class="display">Who we work with</h2>
+        <p style="margin-top:.85rem;max-width:26rem">Small and growing businesses, MSMEs, shop owners, traders, manufacturers, professionals and individuals.</p>
       </div>
       <ul class="client-list" data-stagger><li>Business Owners</li><li>Individuals &amp; Professionals</li><li>Investors</li><li>NRIs &amp; Cross-Border Clients</li><li>Exporters</li><li>Growing &amp; Expanding Businesses</li><li>Property &amp; Asset Buyers</li><li>Teams with Repetitive Work</li><li>Business Buyers &amp; Sellers</li></ul>
     </div>
@@ -132,18 +197,17 @@
   <section class="team-band dark" id="team">
     <div class="wrap">
       <div class="team-head">
-        <span class="eyebrow">Our Team</span>
-        <h2 class="display" data-split>A strong team of experienced CAs, CSs and <em>qualified professionals.</em></h2>
-        <p data-reveal style="max-width:40rem">Our team works with you to understand how your business runs and which part needs attention. We explain findings in plain language and agree on the changes that matter most.</p>
+        <h2 class="display">Our team</h2>
+        <p style="max-width:40rem">Our team brings together people with experience in accounting, company law and technology. We agree on who will handle each part of the work.</p>
       </div>
       <div class="disc" data-stagger>
-        <div><span class="ab">CA</span><h3>Chartered Accountants</h3><p>Accounting, income tax, GST and financial advisory, from orderly books to the numbers behind funding decisions.</p></div>
-        <div><span class="ab">CS</span><h3>Company Secretaries</h3><p>Company law, registrations, statutory filings and governance documentation, properly recorded and filed.</p></div>
+        <div><span class="ab">CA</span><h3>Accounting and tax</h3><p>Accounting, income tax, GST and financial advisory, from orderly books to the numbers behind funding decisions.</p></div>
+        <div><span class="ab">CS</span><h3>Company law and filings</h3><p>Company law, registrations, statutory filings and governance documentation, properly recorded and filed.</p></div>
         <div><span class="ab">+</span><h3>Technology &amp; specialists</h3><p>Automation and software professionals, with legal and other specialists coordinated where the work needs them.</p></div>
       </div>
       <div class="team-foot" data-reveal>
         <p>One team, one point of contact. Whether it is a tax return, a company filing or a better way to manage records, you work with people who understand the full picture.</p>
-        <a class="btn btn-light" href="html/our-team.html"><span>About our team</span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="btn btn-light" href="html/our-team.html"><span>About our team</span></a>
       </div>
     </div>
   </section>
@@ -151,18 +215,27 @@
   <section class="section" id="why">
     <div class="wrap">
       <div class="s-head">
-        <div><span class="eyebrow">Why Choose Us</span><h2 class="display" data-split>Everything you need, <em>done properly</em></h2></div>
-        <p data-reveal>There are plenty of reasons for choosing us. Here are nine of them.</p>
+        <h2 class="display">Why choose DV LLP</h2>
       </div>
-      <div class="why" data-stagger><article><span class="n">01</span><h3>Confidentiality</h3><p>We handle the documents and business information you share with care and use them only for the agreed work.</p></article><article><span class="n">02</span><h3>Practical Advice</h3><p>We explain findings in plain language and agree on the changes that matter most to your business.</p></article><article><span class="n">03</span><h3>Clear Scope</h3><p>Before we start, we agree on the tasks, reports, timelines and costs so you know what to expect.</p></article><article><span class="n">04</span><h3>Specialist Support</h3><p>Where legal, technical or specialist input is needed, we coordinate it with the relevant professionals.</p></article><article><span class="n">05</span><h3>Workable Plans</h3><p>Our focus is on plans with clear responsibilities and reports that help you follow progress.</p></article><article><span class="n">06</span><h3>Business Partner Approach</h3><p>We start by understanding how your business runs, then suggest steps your team can put into use.</p></article><article><span class="n">07</span><h3>Flexible Support</h3><p>Choose support for selected activities or a wider role, based on your needs, and review the level of support as your work changes.</p></article><article><span class="n">08</span><h3>Plain-Language Reports</h3><p>We prepare agreed reports that show sales, expenses, profit and cash movement clearly, so you can follow progress.</p></article><article><span class="n">09</span><h3>Honest Expectations</h3><p>We explain what applies to your situation. Approvals, sanctioned amounts and final terms remain with the lender or the department concerned.</p></article></div>
+      <div class="why" data-stagger>
+        <article><img src="assets/images/why-choose-us/secret-file.png" alt="" width="22" height="22" loading="lazy"><h3>Confidentiality</h3><p>We handle the documents and business information you share with care and use them only for the agreed work.</p></article>
+        <article><img src="assets/images/why-choose-us/advice.png" alt="" width="22" height="22" loading="lazy"><h3>Practical Advice</h3><p>We explain findings in plain language and agree on the changes that matter most to your business.</p></article>
+        <article><img src="assets/images/why-choose-us/quality-control.png" alt="" width="22" height="22" loading="lazy"><h3>Clear Scope</h3><p>Before we start, we agree on the tasks, reports, timelines and costs so you know what to expect.</p></article>
+        <article><img src="assets/images/why-choose-us/team.png" alt="" width="22" height="22" loading="lazy"><h3>Specialist Support</h3><p>Where legal, technical or specialist input is needed, we coordinate it with the relevant professionals.</p></article>
+        <article><img src="assets/images/why-choose-us/solutions.png" alt="" width="22" height="22" loading="lazy"><h3>Workable Plans</h3><p>Our focus is on plans with clear responsibilities and reports that help you follow progress.</p></article>
+        <article><img src="assets/images/why-choose-us/approach.png" alt="" width="22" height="22" loading="lazy"><h3>Business Partner Approach</h3><p>We start by understanding how your business runs, then suggest steps your team can put into use.</p></article>
+        <article><img src="assets/images/why-choose-us/integration.png" alt="" width="22" height="22" loading="lazy"><h3>Flexible Support</h3><p>Choose support for selected activities or a wider role, based on your needs, and review the level of support as your work changes.</p></article>
+        <article><img src="assets/images/why-choose-us/transparency.png" alt="" width="22" height="22" loading="lazy"><h3>Plain-Language Reports</h3><p>We prepare agreed reports that show sales, expenses, profit and cash movement clearly, so you can follow progress.</p></article>
+        <article><img src="assets/images/why-choose-us/certificate.png" alt="" width="22" height="22" loading="lazy"><h3>Honest Expectations</h3><p>We explain what applies to your situation. Approvals, sanctioned amounts and final terms remain with the lender or the department concerned.</p></article>
+      </div>
     </div>
   </section>
 
   <section class="cta dark">
     <div class="gridlines"></div><div class="glow b"></div>
     <div class="wrap">
-      <h2 data-split>Tell us which part of your business needs attention.</h2>
-      <div class="btns" data-stagger><a class="btn btn-light" href="tel:+919274500740"><span>Call +91 92745 00740</span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn btn-line" href="html/contact-us.html"><span>Send a message</span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+      <h2>Tell us what you need help with</h2>
+      <div class="btns" data-stagger><a class="btn btn-light" href="tel:+919274500740"><span>Call +91 92745 00740</span></a><a class="btn btn-line" href="html/contact-us.html"><span>Send a message</span></a></div>
       <p class="alt" data-reveal>Or write to us at <a href="mailto:dvamanagementllp@gmail.com">dvamanagementllp@gmail.com</a></p>
     </div>
   </section>
